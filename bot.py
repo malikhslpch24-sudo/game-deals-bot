@@ -28,17 +28,24 @@ def save_seen(seen_ids: list[str]) -> None:
 
 
 def fetch_deals() -> list[dict]:
-    url = (
-        "https://www.cheapshark.com/api/1.0/deals"
-        f"?storeID={STORE_IDS}"
-        f"&upperPrice={MAX_PRICE}"
-        "&sortBy=Savings"
-        "&pageSize=25"
-    )
-    resp = requests.get(url, timeout=15)
-    resp.raise_for_status()
+    allowed_stores = set(STORE_IDS.split(","))
+    url = "https://www.cheapshark.com/api/1.0/deals"
+    params = {
+        "upperPrice": MAX_PRICE,
+        "sortBy": "Savings",
+        "pageSize": 60,
+    }
+    resp = requests.get(url, params=params, timeout=15)
+    if not resp.ok:
+        print(f"Erreur CheapShark ({resp.status_code}) : {resp.text}")
+        resp.raise_for_status()
     deals = resp.json()
-    return [d for d in deals if float(d.get("savings", 0)) >= MIN_SAVINGS]
+    return [
+        d for d in deals
+        if d.get("storeID") in allowed_stores
+        and float(d.get("savings", 0)) >= MIN_SAVINGS
+    ]
+
 
 
 def send_discord(deal: dict) -> None:
