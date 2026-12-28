@@ -28,14 +28,14 @@ def save_seen(seen_ids: list[str]) -> None:
 
 
 def fetch_deals() -> list[dict]:
-    url = "https://www.cheapshark.com/api/1.0/deals"
-    params = {
-        "storeID": STORE_IDS,
-        "upperPrice": MAX_PRICE,
-        "sortBy": "Savings",
-        "pageSize": 25,
-    }
-    resp = requests.get(url, params=params, timeout=15)
+    url = (
+        "https://www.cheapshark.com/api/1.0/deals"
+        f"?storeID={STORE_IDS}"
+        f"&upperPrice={MAX_PRICE}"
+        "&sortBy=Savings"
+        "&pageSize=25"
+    )
+    resp = requests.get(url, timeout=15)
     resp.raise_for_status()
     deals = resp.json()
     return [d for d in deals if float(d.get("savings", 0)) >= MIN_SAVINGS]
