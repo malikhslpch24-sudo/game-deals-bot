@@ -30,12 +30,15 @@ def save_seen(seen_ids: list[str]) -> None:
 def fetch_deals() -> list[dict]:
     allowed_stores = set(STORE_IDS.split(","))
     url = "https://www.cheapshark.com/api/1.0/deals"
+    headers = {
+        "User-Agent": "GameDealsBot/1.0 (https://github.com/malikhslpch24-sudo/game-deals-bot)"
+    }
     params = {
         "upperPrice": MAX_PRICE,
         "sortBy": "Savings",
         "pageSize": 60,
     }
-    resp = requests.get(url, params=params, timeout=15)
+    resp = requests.get(url, headers=headers, params=params, timeout=15)
     if not resp.ok:
         print(f"Erreur CheapShark ({resp.status_code}) : {resp.text}")
         resp.raise_for_status()
@@ -45,6 +48,7 @@ def fetch_deals() -> list[dict]:
         if d.get("storeID") in allowed_stores
         and float(d.get("savings", 0)) >= MIN_SAVINGS
     ]
+
 
 
 
