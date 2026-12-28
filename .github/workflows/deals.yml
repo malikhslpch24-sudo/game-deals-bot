@@ -1,0 +1,41 @@
+name: Game Deals Bot
+
+on:
+  schedule:
+    - cron: "0 * * * *" # Toutes les heures (UTC)
+  workflow_dispatch:    # Permet de tester manuellement en 1 clic
+
+permissions:
+  contents: write       # Nécessaire pour sauvegarder seen_deals.json
+
+jobs:
+  check-deals:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Récupérer le dépôt
+        uses: actions/checkout@v4
+
+      - name: Configurer Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Installer requests
+        run: pip install requests
+
+      - name: Lancer le bot
+        env:
+          DISCORD_WEBHOOK_URL: ${{ secrets.DISCORD_WEBHOOK_URL }}
+          TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
+          TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
+        run: python bot.py
+
+      - name: Sauvegarder l'historique des deals
+        run: |
+          if [ -n "$(git status --porcelain seen_deals.json)" ]; then
+            git config user.name "github-actions[bot]"
+            git config user.email "github-actions[bot]@users.noreply.github.com"
+            git add seen_deals.json
+            git commit -m "chore: update seen deals"
+            git push
+          fi
