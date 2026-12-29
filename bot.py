@@ -4,9 +4,10 @@ import requests
 from pathlib import Path
 
 # --- Paramètres de filtrage ---
-MIN_SAVINGS = 70        # Remise minimale en %
-MAX_PRICE = 15          # Prix maximal en $
-MAX_POSTS_PER_RUN = 5   # Évite le spam au premier lancement
+MIN_SAVINGS = 40        # Remise minimale en %
+MIN_PRICE = 0.50         # Exclut les jeux gratuits (0.00 $) pour monétiser
+MAX_PRICE = 50          # Prix maximal en $
+MAX_POSTS_PER_RUN = 15   # Évite le spam au premier lancement
 # IDs CheapShark courants : 1=Steam, 7=GOG, 11=Humble Store, 15=Fanatical, 25=Epic
 STORE_IDS = "1,7,11,15,25"
 
