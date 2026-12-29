@@ -35,8 +35,9 @@ def fetch_deals() -> list[dict]:
         "User-Agent": "GameDealsBot/1.0 (https://github.com/malikhslpch24-sudo/game-deals-bot)"
     }
     params = {
+        "lowerPrice": MIN_PRICE,
         "upperPrice": MAX_PRICE,
-        "sortBy": "Savings",
+        "sortBy": "Deal Rating",  # "Recent" pour voir uniquement les nouveautés
         "pageSize": 60,
     }
     resp = requests.get(url, headers=headers, params=params, timeout=15)
@@ -48,7 +49,9 @@ def fetch_deals() -> list[dict]:
         d for d in deals
         if d.get("storeID") in allowed_stores
         and float(d.get("savings", 0)) >= MIN_SAVINGS
+        and float(d.get("salePrice", 0)) >= MIN_PRICE
     ]
+
 
 
 
