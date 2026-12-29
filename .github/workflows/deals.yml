@@ -2,12 +2,11 @@ name: Game Deals Bot
 
 on:
   schedule:
-    - cron: "*/15 * * * *" # Toutes les 15 minutes (recommandé)
-    # - cron: "*/5 * * * *" # Toutes les 5 minutes (dépôt public uniquement, sinon hors quota)
+    - cron: "*/15 * * * *"
   workflow_dispatch:
 
 permissions:
-  contents: write       # Nécessaire pour sauvegarder seen_deals.json
+  contents: write
 
 jobs:
   check-deals:
@@ -24,13 +23,15 @@ jobs:
       - name: Installer requests
         run: pip install requests
 
-            - name: Lancer le bot
+      - name: Lancer le bot
         env:
           DISCORD_WEBHOOK_URL: ${{ secrets.DISCORD_WEBHOOK_URL }}
+          TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
+          TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
+          HUMBLE_AFF_PREFIX: ${{ secrets.HUMBLE_AFF_PREFIX }}
           FANATICAL_AFF_PREFIX: ${{ secrets.FANATICAL_AFF_PREFIX }}
           GOG_AFF_PREFIX: ${{ secrets.GOG_AFF_PREFIX }}
         run: python bot.py
-
 
       - name: Sauvegarder l'historique des deals
         run: |
