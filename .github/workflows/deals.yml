@@ -2,8 +2,9 @@ name: Game Deals Bot
 
 on:
   schedule:
-    - cron: "0 * * * *" # Toutes les heures (UTC)
-  workflow_dispatch:    # Permet de tester manuellement en 1 clic
+    - cron: "*/15 * * * *" # Toutes les 15 minutes (recommandé)
+    # - cron: "*/5 * * * *" # Toutes les 5 minutes (dépôt public uniquement, sinon hors quota)
+  workflow_dispatch:
 
 permissions:
   contents: write       # Nécessaire pour sauvegarder seen_deals.json
